@@ -20,7 +20,7 @@
   --focus-shadow-color: rgba(255, 0, 112, 1);
 }
   .decoration-teg {
-  display: none; 
+  display: none;
 }
 @media (prefers-color-scheme: light) {
   :root {
@@ -32,7 +32,7 @@
   --focus-color: rgba(255, 194, 230, 1);
   --focus-shadow-color: rgba(255, 0, 112, 1);
   }
-  .decoration-teg {
-  display: none; 
+.decoration-teg {
+  display: none;
 }
 }
