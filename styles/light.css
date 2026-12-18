@@ -9,4 +9,30 @@
     Так стили написанные ниже будут иметь больший вес,
     чем стили в медиазапросе предпочтений пользователя
   */
+  --bg-image: url("/images/cover-image-light.png");
+  --accent-color: rgba(255, 141, 203, 1);
+  --decoration-color: rgba(53, 52, 48, 1);
+  --decoration-color-blurring: rgba(53, 52, 48, 0.4);
+  --accent-color-blurring: rgba(255, 141, 203, 0.4);
+  --section-title-color: rgba(53, 52, 48, 1);
+  --section-text-color: rgba(53, 52, 48, 1);
+  --focus-color: rgba(255, 194, 230, 1);
+  --focus-shadow-color: rgba(255, 0, 112, 1);
+}
+  .decoration-teg {
+  display: none; 
+}
+@media (prefers-color-scheme: light) {
+  :root {
+  --bg-image: url("/images/cover-image-light.png");
+  --accent-color: rgba(255, 141, 203, 1);
+  --accent-color-blurring: rgba(255, 141, 203, 0.4);
+  --section-title-color: rgba(53, 52, 48, 1);
+  --section-text-color: rgba(53, 52, 48, 1);
+  --focus-color: rgba(255, 194, 230, 1);
+  --focus-shadow-color: rgba(255, 0, 112, 1);
+  }
+  .decoration-teg {
+  display: none; 
+}
 }

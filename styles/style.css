@@ -2,4 +2,686 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-image: var(--bg-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: var(--bg-color);
+}
+
+.header {
+  height: 100vh;
+  min-height: 668px;
+
+  display: grid;
+  position: relative;
+}
+/* Декоративные элементы шапки  */
+  .header::before {
+    content: "";
+    position: absolute;
+
+    width: 25px;
+    height: 25px;
+
+    border-top: 1px solid var(--decoration-color);
+    border-right: 1px solid var(--decoration-color);
+
+    top: 10px;
+    right: 10px;
+
+    z-index: 1000;
+  }
+
+  .header::after {
+    content: "";
+    position: absolute;
+
+    width: 25px;
+    height: 25px;
+
+    border-bottom: 1px solid var(--decoration-color);
+    border-left: 1px solid var(--decoration-color);
+
+    bottom: 10px;
+    left: 10px;
+
+    z-index: 1000;
+  }
+
+.header__theme-menu {
+  justify-self: right;
+  margin-right: 10px;
+  margin-top: 75px;
+
+  font-family: 'IBM Plex mono', Courier, monospace;
+  color: var(--decoration-color);
+  font-weight: 400;
+  font-size: 18px;
+}
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  background-color: transparent;
+  border: none;
+}
+/* эффекты состояний кнопок */
+.header__theme-menu-button:hover {
+  outline: 1px solid var(--decoration-color-blurring);
+}
+
+.header__theme-menu-button:focus {
+  border-bottom: 1px solid var(--decoration-color-blurring);
+}
+
+.header__theme-menu-button:focus-visible {
+  border: 1px solid var(--decoration-color-blurring);
+}
+
+.header__no_focus {
+  font-family: 'IBM Plex mono', Courier, monospace;
+  font-weight: 700;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 83%;
+
+  color: var(--focus-color);
+  text-shadow: 4px 4px var(--focus-shadow-color);
+
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.header__title {
+  font-family: 'IBM Plex mono', Courier, monospace;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 23.4px;
+  letter-spacing: 0%;
+  color: var(--section-title-color);
+
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  height: fit-content;
+
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.title-decor {
+  background-color: var(--accent-color);
+}
+
+/* Декоративный элемент в шапке с псевдоэлементом  */
+.decoration-teg {
+  position: absolute;
+  justify-self: right;
+  top: 10px;
+  margin-right: 38px;
+  display: block;
+
+
+  font-family: 'IBM Plex mono', Courier, monospace;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 25px;
+  letter-spacing: 0%;
+  color: var(--accent-color);
+}
+
+.decoration-teg::after {
+  content: "";
+  position: absolute;
+
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0px 0px 4px 2px var(--accent-color);
+
+  top: 8px;
+  left: 42px;
+}
+
+/* Общие стили секций*/
+.content_section {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.content_section_title {
+  font-family: 'IBM Plex mono', Courier, monospace;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 23.4px;
+  color: var(--accent-color);
+}
+.content_section_card_title {
+  font-family: 'IBM Plex mono', Courier, monospace;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 23.4px;
+  color: var(--section-title-color);
+}
+.content_section_card_title_small {
+  font-family: 'IBM Plex mono', Courier, monospace;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 23.4px;
+  color: var(--section-title-color);
+}
+.content_section_card_text {
+  font-family: 'IBM Plex mono', Courier, monospace;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 23.4px;
+  color: var(--section-text-color);
+
+  margin-top: 10px;
+}
+/* Тяжело концентрироваться секция  */
+.hard_to_concentrate_section {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.text_link {
+  text-shadow: 1.5px 1.5px var(--decoration-color-blurring);
+}
+.text_link:hover {
+  border: 1px solid var(--decoration-color-blurring);
+}
+.text_link:focus {
+  border-bottom: 1px solid var(--decoration-color-blurring);
+}
+/* снижение внимания секция */
+.reduced_attention_section {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+/* как концентрироваться лучше секция  */
+.concentrate_better_section {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+/* секция галерея */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 50px;
+}
+.gallery_image {
+  max-width: 100%;
+  height: auto;
+}
+/* секция подвал  */
+.footer {
+  position: relative;
+  margin-top: 40px;
+  height: 100vh;
+  min-height: 668px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.footer__focus {
+  font-family: 'IBM Plex mono', Courier, monospace;
+  font-weight: 700;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 83%;
+
+  color: var(--focus-color);
+  text-shadow: 2px 2px var(--focus-shadow-color);
+
+  margin-left: 10px;
+  margin-right: 10px;
+}
+/* Декоративные элементы подвала */
+.footer::before {
+  content: "";
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+
+  border-top: 1px solid var(--decoration-color);
+  border-right: 1px solid var(--decoration-color);
+
+  top: 10px;
+  right: 10px;
+
+  z-index: 1000;
+}
+
+.footer::after {
+  content: "";
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+
+  border-bottom: 1px solid var(--decoration-color);
+  border-left: 1px solid var(--decoration-color);
+
+  bottom: 10px;
+  left: 10px;
+
+  z-index: 1000;
+}
+
+@media (768px <= width < 1024px) {
+  .header__no_focus {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    margin: 0px;
+  }
+  .header__theme-menu {
+    margin-right: 20px;
+    margin-top: 192px;
+  }
+  .header__title {
+  justify-self: right;
+  margin-right: 20px;
+  margin-left: 384px;
+  }
+  /* декоративный элемент в шапке */
+  .decoration-teg {
+    top: 20px;
+    right: 10px;
+  }
+  .decoration-teg::after {
+  content: "";
+  position: absolute;
+
+  top: 8px;
+  left: 42px;
+  }
+  .header::before {
+  content: "";
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+  top: 20px;
+  right: 20px;
+
+  z-index: 1000;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+  bottom: 20px;
+  left: 20px;
+
+  z-index: 1000;
+}
+  /* тяжело концентрироваться секция */
+  .hard_to_concentrate_section {
+    grid-template-columns: 1fr 3fr;
+    margin-top: 60px;
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .hard_to_concentrate_section_title {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .hard_to_concentrate_section_multitasking {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hard_to_concentrate_section_dopamine {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  /* что снижает концентрацию секция */
+  .reduced_attention_section {
+    grid-template-columns: repeat(4, 1fr); 
+    margin-top: 80px;
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .reduced_attention_section_title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .card_attention {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .card_food {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .card_device {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+  /* Как концентрироваться лучше секция */
+  .concentrate_better_section {
+    grid-template-columns: 1fr 2fr;
+    margin-top: 80px;
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+  .concentrate_better_section_title {
+    grid-column: 1;
+    grid-row: 1 / 6;
+  }
+
+  .recommendations_title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sky_and_clouds {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .turn_music {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .take_a_walk {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .eat_well {
+    grid-column: 2;
+    grid-row: 5;
+  }
+
+  .read {
+    grid-column: 2;
+    grid-row: 6;
+  }
+  /* секция галерея */
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto repeat(4, 1fr);
+    margin-top: 80px;
+    margin-left: 20px;
+    margin-right: 20px;
+    gap: 20px;
+    grid-template-areas:
+    "title title title"
+    "beach beach ice-cream"
+    "tape books ice-cream"
+    "tape street street"
+    "tape street street";
+  }
+  .gallery_image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gallery_title {
+    grid-area: title;
+  }
+
+  .gallery_image_beach {
+    grid-area: beach;
+  }
+  .gallery_image_ice-cream {
+    grid-area: ice-cream;
+  }
+  .gallery_image_tape {
+    grid-area: tape;
+  }
+  .gallery_image_books {
+    grid-area: books;
+  }
+  .gallery_image_street {
+    grid-area: street;
+  }
+  .footer {
+    margin-top: 60px;
+  }
+  .footer__focus {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+  .footer::before {
+  content: "";
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+  top: 20px;
+  right: 20px;
+
+  z-index: 1000;
+}
+
+.footer::after {
+  content: "";
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+  bottom: 20px;
+  left: 20px;
+
+  z-index: 1000;
+}
+}
+@media (width >= 1024px) {
+  .header {
+    width: 100%;
+  }
+  .header__theme-menu-list {
+    display: flex;
+    flex-direction: row;
+    gap: 23px;
+  }
+  .header__theme-menu {
+    justify-self: center;
+    margin-top: 20px;
+  }
+  .header__no_focus {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    align-self: center;
+    justify-self: left;
+    margin: 0px;
+  } 
+  .header__title {
+    justify-self: right;
+    margin-right: 20px;
+    width: calc(50% - 20px);
+  }
+  .header::before {
+  top: 20px;
+  right: 20px;
+  }
+
+  .header::after {
+  bottom: 20px;
+  left: 20px;
+  }
+  .decoration-teg {
+  top: 20px;
+  right: 10px;
+}
+
+.decoration-teg::after {
+  top: 8px;
+  left: 42px;
+  }
+  /* Почему сосредоточиться так сложно секция  */
+  .hard_to_concentrate_section {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .hard_to_concentrate_section_title {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .hard_to_concentrate_section_multitasking {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hard_to_concentrate_section_dopamine {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  /* что снижает концентрацию секция */
+  .reduced_attention_section {
+    grid-template-columns: repeat(3, 1fr); 
+    grid-template-rows: repeat(2, auto);
+    margin-top: 80px;
+  }
+
+  .reduced_attention_section_title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .card_attention {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .card_food {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .card_device {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  /* Как концентрироваться лучше секция */
+  .concentrate_better_section {
+    grid-template-columns: 1fr 2fr;
+    margin-top: 80px;
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+  .concentrate_better_section_title {
+    grid-column: 1;
+    grid-row: 1 / 6;
+  }
+
+  .recommendations_title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sky_and_clouds {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .turn_music {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .take_a_walk {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .eat_well {
+    grid-column: 2;
+    grid-row: 5;
+  }
+
+  .read {
+    grid-column: 2;
+    grid-row: 6;
+  }
+/* секция галерея */
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto repeat(4, 1fr);
+    margin-top: 80px;
+    margin-left: 20px;
+    margin-right: 20px;
+    gap: 20px;
+    grid-template-areas:
+    "title title title"
+    "beach beach ice-cream"
+    "tape books ice-cream"
+    "tape street street"
+    "tape street street";
+  }
+  .gallery_image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gallery_title {
+    grid-area: title;
+  }
+
+  .gallery_image_beach {
+    grid-area: beach;
+  }
+  .gallery_image_ice-cream {
+    grid-area: ice-cream;
+  }
+  .gallery_image_tape {
+    grid-area: tape;
+  }
+  .gallery_image_books {
+    grid-area: books;
+  }
+  .gallery_image_street {
+    grid-area: street;
+  }
+  /* footer  */
+    .footer {
+    margin-top: 60px;
+  }
+  .footer__focus {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem) ;
+  }
+  .footer::before {
+  content: "";
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+  top: 20px;
+  right: 20px;
+
+  z-index: 1000;
+}
+
+.footer::after {
+  content: "";
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+  bottom: 20px;
+  left: 20px;
+
+  z-index: 1000;
+}
 }
