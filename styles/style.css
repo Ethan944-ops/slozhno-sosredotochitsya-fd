@@ -168,8 +168,8 @@
 }
 .content_section_card_title_small {
   font-family: 'IBM Plex mono', Courier, monospace;
-  font-weight: 400;
   font-size: 18px;
+  font-weight: 400;
   line-height: 23.4px;
   color: var(--section-title-color);
 }
