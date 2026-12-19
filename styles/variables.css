@@ -9,7 +9,8 @@
   --decoration-color: rgba(255, 0, 112, 1);
   --decoration-color-blurring: rgba(255, 0, 112, 0.4);
   --accent-color-blurring: rgba(255, 0, 112, 0.4);
-  --section-title-color: rgba(0, 0, 40, 1);
+  --block-title-color: #000028;
+  --section-title-color: rgba(255, 0, 112, 1);
   --section-text-color: rgba(241, 178, 206, 1);
   --focus-color: rgba(219, 0, 255, 1);
   --focus-shadow-color: rgba(255, 0, 112, 1);

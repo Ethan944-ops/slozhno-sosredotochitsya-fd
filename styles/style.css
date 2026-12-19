@@ -101,7 +101,7 @@
   font-size: 18px;
   line-height: 23.4px;
   letter-spacing: 0%;
-  color: var(--section-title-color);
+  color: var(--block-title-color);
 
   display: flex;
   flex-direction: column;
@@ -118,6 +118,7 @@
 
 /* Декоративный элемент в шапке с псевдоэлементом  */
 .decoration-teg {
+  display: block;
   position: absolute;
   justify-self: right;
   top: 10px;
@@ -157,14 +158,14 @@
   font-weight: 700;
   font-size: 18px;
   line-height: 23.4px;
-  color: var(--accent-color);
+  color: var(--section-title-color);
 }
 .content_section_card_title {
   font-family: 'IBM Plex mono', Courier, monospace;
   font-weight: 700;
   font-size: 18px;
   line-height: 23.4px;
-  color: var(--section-title-color);
+  color: var(--block-title-color);
 }
 .content_section_card_title_small {
   font-family: 'IBM Plex mono', Courier, monospace;
@@ -490,6 +491,8 @@
 @media (width >= 1024px) {
   .header {
     width: 100%;
+    display: grid;
+    grid-template-rows: repeat(3, 1frS);
   }
   .header__theme-menu-list {
     display: flex;
@@ -502,14 +505,14 @@
   }
   .header__no_focus {
     font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
-    align-self: center;
     justify-self: left;
-    margin: 0px;
-  } 
+    align-self: center;
+  }
   .header__title {
     justify-self: right;
+    align-self: self-end;
     margin-right: 20px;
-    margin-top: 114px;
+    margin-bottom: 134px;
     width: calc(50% - 20px);
   }
   .header::before {
@@ -623,6 +626,7 @@
     margin-top: 80px;
     margin-left: 20px;
     margin-right: 20px;
+    height: 1091px;
     gap: 20px;
     grid-template-areas:
     "title title title"
