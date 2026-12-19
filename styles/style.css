@@ -509,6 +509,7 @@
   .header__title {
     justify-self: right;
     margin-right: 20px;
+    margin-top: 114px;
     width: calc(50% - 20px);
   }
   .header::before {
@@ -532,8 +533,8 @@
   /* Почему сосредоточиться так сложно секция  */
   .hard_to_concentrate_section {
     grid-template-columns: 1fr 2fr;
+    margin-top: 60px;
   }
-
   .hard_to_concentrate_section_title {
     grid-column: 1;
     grid-row: 1 / 3;
