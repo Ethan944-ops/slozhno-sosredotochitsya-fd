@@ -123,8 +123,6 @@
   justify-self: right;
   top: 10px;
   margin-right: 38px;
-  display: block;
-
 
   font-family: 'IBM Plex mono', Courier, monospace;
   font-weight: 400;
@@ -285,6 +283,7 @@
 @media (768px <= width < 1024px) {
   .header__no_focus {
     font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    align-self: center;
     margin: 0px;
   }
   .header__theme-menu {
@@ -293,8 +292,10 @@
   }
   .header__title {
   justify-self: right;
+  align-self: flex-end;
   margin-right: 20px;
   margin-left: 384px;
+  margin-bottom: 183px;
   }
   /* декоративный элемент в шапке */
   .decoration-teg {
@@ -333,7 +334,8 @@
 }
   /* тяжело концентрироваться секция */
   .hard_to_concentrate_section {
-    grid-template-columns: 1fr 3fr;
+    grid-template-columns: 236fr 472fr;
+    gap: 20px;
     margin-top: 60px;
     margin-left: 20px;
     margin-right: 20px;
