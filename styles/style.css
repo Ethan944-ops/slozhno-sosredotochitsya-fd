@@ -222,7 +222,8 @@
   min-height: 823px;
 }
 .gallery_image {
-  max-width: 100%;
+  display: block;
+  width: 100%;
   height: auto;
 }
 /* секция подвал  */
@@ -424,9 +425,8 @@
   .gallery {
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: auto repeat(4, 1fr);
-    margin-top: 80px;
-    margin-left: 20px;
-    margin-right: 20px;
+    aspect-ratio: 728 / 823;
+    margin: 80px 20px 0;
     gap: 20px;
     grid-template-areas:
     "title title title"
@@ -439,6 +439,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
   .gallery_title {
     grid-area: title;
@@ -624,9 +625,8 @@
   .gallery {
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: auto repeat(4, 1fr);
-    margin-top: 80px;
-    margin-left: 20px;
-    margin-right: 20px;
+    aspect-ratio: 984 / 1091;
+    margin: 80px 20px 0;
     gap: 20px;
     grid-template-areas:
     "title title title"
@@ -639,6 +639,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
   .gallery_title {
     grid-area: title;
